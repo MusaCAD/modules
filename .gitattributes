@@ -1,0 +1,3 @@
+*.zip binary
+index.json -text
+index.signed.json -text

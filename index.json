@@ -1,0 +1,72 @@
+{
+  "kind": "musacad-modules",
+  "format": 1,
+  "serial": 1,
+  "date": "2026-12-28",
+  "modules": [
+    {
+      "file": "packages/mechanical-0.3.0.zip",
+      "size": 40085,
+      "sha256": "20139333bc53b781a91062c1f7b176652653119e9554a0ab7c4aa65ac34b65bc",
+      "module": {
+        "id": "mechanical",
+        "name": "Mechanical",
+        "version": "0.3.0",
+        "api": "1.0",
+        "capabilities": [
+          "draw",
+          "read",
+          "erase"
+        ],
+        "license": "LGPL-3.0-or-later",
+        "author": "Pranay Kiran",
+        "description": "Surface texture and weld symbols, balloons and a parts list for mechanical drawings.",
+        "homepage": "https://github.com/MusaCAD/module-mechanical",
+        "commands": [
+          {
+            "name": "SURFTEXTURE",
+            "alias": "STX",
+            "description": "Marks a surface with its surface texture symbol and values.",
+            "icon": "icons/surface-texture.svg"
+          },
+          {
+            "name": "WELDSYMBOL",
+            "alias": "WLD",
+            "description": "Puts a weld symbol on a joint, with its sizes, lengths and process.",
+            "icon": "icons/weld-symbol.svg"
+          },
+          {
+            "name": "BALLOON",
+            "alias": "BLN",
+            "description": "Numbers a part with a balloon that holds its name, quantity, material and standard.",
+            "icon": "icons/balloon.svg"
+          },
+          {
+            "name": "PARTSLIST",
+            "alias": "PLS",
+            "description": "Draws the parts list from the balloons, or brings the one in the drawing up to date.",
+            "icon": "icons/parts-list.svg"
+          }
+        ],
+        "ribbon": [
+          {
+            "tab": "Mechanical",
+            "panel": "Symbols",
+            "commands": [
+              "SURFTEXTURE",
+              "WELDSYMBOL"
+            ]
+          },
+          {
+            "tab": "Mechanical",
+            "panel": "Parts",
+            "commands": [
+              "BALLOON",
+              "PARTSLIST"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

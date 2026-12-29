@@ -1,17 +1,17 @@
 {
   "kind": "musacad-modules",
   "format": 1,
-  "serial": 1,
-  "date": "2026-12-28",
+  "serial": 2,
+  "date": "2026-12-29",
   "modules": [
     {
-      "file": "packages/mechanical-0.3.0.zip",
-      "size": 40085,
-      "sha256": "20139333bc53b781a91062c1f7b176652653119e9554a0ab7c4aa65ac34b65bc",
+      "file": "packages/mechanical-0.4.0.zip",
+      "size": 93500,
+      "sha256": "ac237522108d1d9459b1c8cf670896aaf9f72f7f1bdbaa79e55ebf0af67bb2e6",
       "module": {
         "id": "mechanical",
         "name": "Mechanical",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "api": "1.0",
         "capabilities": [
           "draw",
@@ -20,7 +20,7 @@
         ],
         "license": "LGPL-3.0-or-later",
         "author": "Pranay Kiran",
-        "description": "Surface texture and weld symbols, balloons and a parts list for mechanical drawings.",
+        "description": "Tolerances and fits, standard parts, holes, keys, shafts and gears, surface texture and weld symbols, datum targets, section lines, balloons, a parts list and drawing frames for mechanical drawings.",
         "homepage": "https://github.com/MusaCAD/module-mechanical",
         "commands": [
           {
@@ -46,6 +46,84 @@
             "alias": "PLS",
             "description": "Draws the parts list from the balloons, or brings the one in the drawing up to date.",
             "icon": "icons/parts-list.svg"
+          },
+          {
+            "name": "STANDARDPART",
+            "alias": "SPT",
+            "description": "Draws a bolt, screw, nut, washer, pin, bearing or retaining ring with its sizes from the standard, ready for a balloon.",
+            "icon": "icons/standard-part.svg"
+          },
+          {
+            "name": "SCREWHOLE",
+            "alias": "SHL",
+            "description": "Draws a clearance, tapped, counterbored or countersunk hole for a screw, from above or in section.",
+            "icon": "icons/screw-hole.svg"
+          },
+          {
+            "name": "HOLECHART",
+            "alias": "HCH",
+            "description": "Tags the holes from an origin and lists where they are and what they are.",
+            "icon": "icons/hole-chart.svg"
+          },
+          {
+            "name": "KEYWAY",
+            "alias": "KWY",
+            "description": "Draws a parallel key from ISO 773 for a shaft, or its keyway in the shaft or the hub.",
+            "icon": "icons/keyway.svg"
+          },
+          {
+            "name": "SHAFT",
+            "alias": "SHF",
+            "description": "Draws a stepped shaft from its diameters and lengths, with threads, keyways, chamfers and fillets.",
+            "icon": "icons/shaft.svg"
+          },
+          {
+            "name": "SPURGEAR",
+            "alias": "SGR",
+            "description": "Draws a spur gear with its involute teeth from the module and number of teeth, and its data table.",
+            "icon": "icons/spur-gear.svg"
+          },
+          {
+            "name": "DRAWINGFRAME",
+            "alias": "DFR",
+            "description": "Draws an ISO 5457 sheet, A4 to A0, with its frame, zones and a title block, at the drawing's scale.",
+            "icon": "icons/drawing-frame.svg"
+          },
+          {
+            "name": "DATUMTARGET",
+            "alias": "DTG",
+            "description": "Marks where a datum touches the part: a target point, line or area with its symbol.",
+            "icon": "icons/datum-target.svg"
+          },
+          {
+            "name": "SECTIONLINE",
+            "alias": "SCL",
+            "description": "Draws a cutting plane with the arrows and letters of the section, and names the section view.",
+            "icon": "icons/section-line.svg"
+          },
+          {
+            "name": "FITTOLERANCE",
+            "alias": "FTL",
+            "description": "Puts a tolerance class or a fit, such as H7/g6, on a dimension, with its limits from ISO 286.",
+            "icon": "icons/fit-tolerance.svg"
+          },
+          {
+            "name": "FITSLIST",
+            "alias": "FTS",
+            "description": "Lists the tolerance classes used in the drawing with their limits, or brings the list up to date.",
+            "icon": "icons/fits-list.svg"
+          },
+          {
+            "name": "TOLERANCECHART",
+            "alias": "TCH",
+            "description": "Draws the limits of some tolerance classes over a range of sizes.",
+            "icon": "icons/tolerance-chart.svg"
+          },
+          {
+            "name": "GENERALTOLERANCE",
+            "alias": "GTL",
+            "description": "Adds the ISO 2768 general tolerances note, with its tables if you like.",
+            "icon": "icons/general-tolerance.svg"
           }
         ],
         "ribbon": [
@@ -54,13 +132,44 @@
             "panel": "Symbols",
             "commands": [
               "SURFTEXTURE",
-              "WELDSYMBOL"
+              "WELDSYMBOL",
+              "DATUMTARGET"
+            ]
+          },
+          {
+            "tab": "Mechanical",
+            "panel": "Sheet",
+            "commands": [
+              "DRAWINGFRAME",
+              "SECTIONLINE"
+            ]
+          },
+          {
+            "tab": "Mechanical",
+            "panel": "Tolerances",
+            "commands": [
+              "FITTOLERANCE",
+              "FITSLIST",
+              "TOLERANCECHART",
+              "GENERALTOLERANCE"
+            ]
+          },
+          {
+            "tab": "Mechanical",
+            "panel": "Holes",
+            "commands": [
+              "SCREWHOLE",
+              "HOLECHART"
             ]
           },
           {
             "tab": "Mechanical",
             "panel": "Parts",
             "commands": [
+              "STANDARDPART",
+              "KEYWAY",
+              "SHAFT",
+              "SPURGEAR",
               "BALLOON",
               "PARTSLIST"
             ]

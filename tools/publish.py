@@ -21,12 +21,26 @@ import tempfile
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+LARGEST_ICON = 32 * 1024  # the program shows no larger one
 SIGNED = ROOT / "index.signed.json"
 PLAIN = ROOT / "index.json"
 
 
 def openssl(*args):
     return subprocess.run(["openssl", *map(str, args)], check=True, capture_output=True).stdout
+
+
+def icon(z, folder, module):
+    """The module's picture for the list: its own, or the one of its first command."""
+    name = module.get("icon") or next((c["icon"] for c in module.get("commands", []) if c.get("icon")), None)
+    if name is None:
+        return {}
+    if folder + name not in z.namelist():
+        sys.exit(f"{module['id']}: {name} is not in the zip")
+    svg = z.read(folder + name).decode().strip()
+    if not svg.startswith("<svg") or len(svg) > LARGEST_ICON:
+        sys.exit(f"{module['id']}: {name} has to start with <svg and be 32 KB at most")
+    return {"icon": svg}
 
 
 def entry(path):
@@ -36,9 +50,10 @@ def entry(path):
         if len(names) != 1:
             sys.exit(f"{path.name}: one module.json is needed")
         module = json.loads(z.read(names[0]))
+        picture = icon(z, names[0].removesuffix("module.json"), module)
     if path.name != f"{module['id']}-{module['version']}.zip":
         sys.exit(f"{path.name}: the module calls itself {module['id']}-{module['version']}")
-    return {"file": f"packages/{path.name}", "size": len(data), "sha256": hashlib.sha256(data).hexdigest(), "module": module}
+    return {"file": f"packages/{path.name}", "size": len(data), "sha256": hashlib.sha256(data).hexdigest(), **picture, "module": module}
 
 
 def listed():
